@@ -7,9 +7,9 @@ Downloader database for the latest z486 cores. A GitHub Actions workflow rebuild
 
 Cores go to `_Unstable/custom/`. Boot ROMs go to `games/Z486/`.
 
-Add to `downloader.ini` (replace kronicd/z486_custom_db):
+Add to `downloader.ini` (replace kronicd/mister_update_neat):
 
 ```ini
 [z486_custom]
-db_url = https://raw.githubusercontent.com/kronicd/z486_custom_db/main/db.json
+db_url = https://raw.githubusercontent.com/kronicd/mister_update_neat/main/db.json
 ```
