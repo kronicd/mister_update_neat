@@ -25,6 +25,11 @@ jobs:
           git add db.json
           if git diff --cached --quiet; then
             echo "No changes"
+            # Weekly keepalive commit (Mondays) so GitHub never disables the schedule for inactivity.
+            if [ "$(date -u +%u)" = "1" ]; then
+              git commit --allow-empty -m "Weekly keepalive"
+              git push
+            fi
           else
             git commit -m "Update db.json"
             git push
