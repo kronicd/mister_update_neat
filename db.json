@@ -4,17 +4,17 @@
  "v": 1,
  "base_files_url": "",
  "files": {
-  "_Unstable/custom/z486_20261222.rbf": {
+  "_Unstable/_custom/z486_20261222.rbf": {
    "hash": "1bbd19897f89f8e319750016e814a5bc",
    "size": 4434440,
    "url": "https://github.com/nand2mario/z486_MiSTer/releases/download/20261222/z486_20261222.rbf"
   },
-  "_Unstable/custom/z486dx2k_20261218.rbf": {
+  "_Unstable/_custom/z486dx2k_20261218.rbf": {
    "hash": "e7d31e6deb13e88c9da70d48e9041c9a",
    "size": 4441632,
    "url": "https://p2i-lab.com/486/files/z486dx2k_20261218.rbf"
   },
-  "_Unstable/custom/z486fast23_20261218.rbf": {
+  "_Unstable/_custom/z486fast23_20261218.rbf": {
    "hash": "e48d0b3f41017b415d357bf5b1012241",
    "size": 4466404,
    "url": "https://p2i-lab.com/486/files/z486fast23_20261218.rbf"
@@ -32,9 +32,9 @@
  },
  "folders": {
   "_Unstable": {},
-  "_Unstable/custom": {},
+  "_Unstable/_custom": {},
   "games": {},
   "games/Z486": {}
  },
- "timestamp": 1798149433
+ "timestamp": 1798153987
 }

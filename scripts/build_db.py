@@ -4,7 +4,7 @@ import hashlib, json, os, re, sys, time, urllib.request
 
 DB_ID = "z486_custom"
 DB_URL = os.environ.get("DB_URL", "https://raw.githubusercontent.com/kronicd/mister_update_neat/main/db.json")
-CORE_DIR = "_Unstable/custom"
+CORE_DIR = "_Unstable/_custom"
 ROM_DIR = "games/Z486"
 GH_API = "https://api.github.com/repos/nand2mario/z486_MiSTer/releases/latest"
 P2I_PAGE = "https://p2i-lab.com/486/"
