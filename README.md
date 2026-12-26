@@ -1,15 +1,37 @@
-# z486 custom MiSTer database
+# MiSTer custom cores database
 
-Downloader database for the latest z486 cores. A GitHub Actions workflow rebuilds `db.json` daily (and on manual run) from:
+Downloader database for custom and third-party MiSTer cores not in the main distribution. A GitHub Actions workflow rebuilds `db.json` daily and keeps only the latest dated RBF per core — older versions are automatically removed by the MiSTer downloader on the next `update_all` run.
 
-- nand2mario/z486_MiSTer latest release: `z486_*.rbf`, plus `boot0.rom` and `boot1.rom`
-- https://p2i-lab.com/486/: `z486dx2k_*.rbf` and `z486fast*_*.rbf`
+## Cores tracked
 
-Cores go to `_Unstable/_custom/`. Boot ROMs go to `games/Z486/`.
+### z486 (nand2mario)
+- **Source:** [nand2mario/z486_MiSTer](https://github.com/nand2mario/z486_MiSTer) latest release
+- **Files:** `z486_*.rbf` + `boot0.rom`, `boot1.rom`
+- **Destination:** `_Unstable/_custom/`, `games/Z486/`
 
-Add to `downloader.ini` (replace kronicd/mister_update_neat):
+### z486 overclocked variants (P2i Lab)
+- **Source:** https://p2i-lab.com/486/
+- **Files:** `z486dx2p_*.rbf`, `z486fast*_*.rbf`
+- **Destination:** `_Unstable/_custom/`
+
+### ao486 TetriumDX/SX (ZbuntowanyKamulec)
+- **Source:** [ZbuntowanyKamulec/ao486_TetriumDX_MiSTer](https://github.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer) `releases/`
+- **Files:** `ao486_TetriumDX_*.rbf`, `ao486_TetriumSX_*.rbf` (stable + OC), boot ROMs, Windows drivers
+- **Destination:** `_Unstable/_custom/`, `games/AO486/`, `games/AO486/drv/`
+
+## Setup
+
+Add to `downloader.ini` on your MiSTer:
 
 ```ini
 [z486_custom]
 db_url = https://raw.githubusercontent.com/kronicd/mister_update_neat/main/db.json
 ```
+
+Then run `update_all` or the downloader script. Cores appear in `_Unstable/_custom/`.
+
+## How it works
+
+`scripts/build_db.py` fetches the latest releases from each source, hashes them, and generates `db.json`. The `keep_latest_rbfs()` function ensures only the newest dated RBF per core prefix is listed — when a new version appears, the old one drops from `db.json` and the downloader removes it.
+
+The GitHub Actions workflow runs daily at 05:17 UTC. If nothing changed, no commit is made (a weekly keepalive commit on Mondays prevents GitHub from disabling the schedule).
