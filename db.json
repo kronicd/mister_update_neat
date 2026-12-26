@@ -4,6 +4,51 @@
  "v": 1,
  "base_files_url": "",
  "files": {
+  "_Unstable/_custom/ao486_TetriumDX_20261211.rbf": {
+   "hash": "640ccc183e416e31f15ebac9501939c5",
+   "size": 4484848,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/stable/ao486_TetriumDX_20261211.rbf"
+  },
+  "_Unstable/_custom/ao486_TetriumDX_20261220.rbf": {
+   "hash": "3a776948fe960c96c7a9da747b4977ef",
+   "size": 4397452,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/stable/ao486_TetriumDX_20261220.rbf"
+  },
+  "_Unstable/_custom/ao486_TetriumDX_OC_20261211.rbf": {
+   "hash": "a64324628f2f8227f04c009c2ac14797",
+   "size": 4521548,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/oc/ao486_TetriumDX_OC_20261211.rbf"
+  },
+  "_Unstable/_custom/ao486_TetriumDX_OC_20261220.rbf": {
+   "hash": "aaf39cdbb92d853a3b5fba2508fa7f68",
+   "size": 4435448,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/oc/ao486_TetriumDX_OC_20261220.rbf"
+  },
+  "_Unstable/_custom/ao486_TetriumSX_20261121.rbf": {
+   "hash": "04d6115c96c653bde0743509b7a18b43",
+   "size": 4523976,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/stable/ao486_TetriumSX_20261121.rbf"
+  },
+  "_Unstable/_custom/ao486_TetriumSX_20261124.rbf": {
+   "hash": "f58bdc02b5e3b7e445335b59ad6dd068",
+   "size": 4542020,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/stable/ao486_TetriumSX_20261124.rbf"
+  },
+  "_Unstable/_custom/ao486_TetriumSX_20261129.rbf": {
+   "hash": "4d98e3bb783aa7b3bb0f68ec7438e4ad",
+   "size": 4382176,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/stable/ao486_TetriumSX_20261129.rbf"
+  },
+  "_Unstable/_custom/ao486_TetriumSX_OC_20261121.rbf": {
+   "hash": "cc82fa67df4f90f0cea1c83d0725edbc",
+   "size": 4534076,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/oc/ao486_TetriumSX_OC_20261121.rbf"
+  },
+  "_Unstable/_custom/ao486_TetriumSX_OC_20261124.rbf": {
+   "hash": "316d1349461ae1a74227d4fa63d5390d",
+   "size": 4551464,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/oc/ao486_TetriumSX_OC_20261124.rbf"
+  },
   "_Unstable/_custom/z486_20261222.rbf": {
    "hash": "1bbd19897f89f8e319750016e814a5bc",
    "size": 4434440,
@@ -18,6 +63,61 @@
    "hash": "18d13c6f13e8053d12a6ae6535f6b237",
    "size": 4402032,
    "url": "https://p2i-lab.com/486/files/z486fast28_20261225.rbf"
+  },
+  "games/AO486/boot0.rom": {
+   "hash": "139469f5bb79797fe85d0e8f5d13b836",
+   "size": 65536,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/boot0.rom"
+  },
+  "games/AO486/boot1.rom": {
+   "hash": "4167d7806d036df1ec3aaea836f5c5df",
+   "size": 32768,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/boot1.rom"
+  },
+  "games/AO486/boot1_opensource.rom": {
+   "hash": "6940a3e10a8e780d48840f26bcabc2e4",
+   "size": 32768,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/boot1_opensource.rom"
+  },
+  "games/AO486/drv/MISTERFB.DRV": {
+   "hash": "b79f79ebd0e4cb23e4b97dc51f6039ce",
+   "size": 14448,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/drv/MISTERFB.DRV"
+  },
+  "games/AO486/drv/MISTERFB.INF": {
+   "hash": "36f0210dbb18d3219ad8bcdfc8285bc4",
+   "size": 1108,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/drv/MISTERFB.INF"
+  },
+  "games/AO486/drv/imgset.exe": {
+   "hash": "88e7effef08888aa27851be7d6062266",
+   "size": 9716,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/drv/imgset.exe"
+  },
+  "games/AO486/drv/misterfs.exe": {
+   "hash": "e53e5dd426d9245f52ffb668338e1561",
+   "size": 7005,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/drv/misterfs.exe"
+  },
+  "games/AO486/drv/modem9x.inf": {
+   "hash": "64e8c7dc4a90e31673e07338152a8f0f",
+   "size": 2585,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/drv/modem9x.inf"
+  },
+  "games/AO486/drv/mpuctl.exe": {
+   "hash": "a887438fa362bf1f6a1d23f6eacc29d5",
+   "size": 14548,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/drv/mpuctl.exe"
+  },
+  "games/AO486/drv/sbctl.exe": {
+   "hash": "d596612bde2e1f8f5af971bc589e605b",
+   "size": 9380,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/drv/sbctl.exe"
+  },
+  "games/AO486/drv/sysctl.exe": {
+   "hash": "3b5f116f1d10781c947f97dec90aea47",
+   "size": 9818,
+   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/drv/sysctl.exe"
   },
   "games/Z486/boot0.rom": {
    "hash": "43cd13807709f3957f8003890eb4b1dc",
@@ -34,7 +134,9 @@
   "_Unstable": {},
   "_Unstable/_custom": {},
   "games": {},
+  "games/AO486": {},
+  "games/AO486/drv": {},
   "games/Z486": {}
  },
- "timestamp": 1798285254
+ "timestamp": 1798317915
 }
