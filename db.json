@@ -4,45 +4,20 @@
  "v": 1,
  "base_files_url": "",
  "files": {
-  "_Unstable/_custom/ao486_TetriumDX_20261211.rbf": {
-   "hash": "640ccc183e416e31f15ebac9501939c5",
-   "size": 4484848,
-   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/stable/ao486_TetriumDX_20261211.rbf"
-  },
   "_Unstable/_custom/ao486_TetriumDX_20261220.rbf": {
    "hash": "3a776948fe960c96c7a9da747b4977ef",
    "size": 4397452,
    "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/stable/ao486_TetriumDX_20261220.rbf"
-  },
-  "_Unstable/_custom/ao486_TetriumDX_OC_20261211.rbf": {
-   "hash": "a64324628f2f8227f04c009c2ac14797",
-   "size": 4521548,
-   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/oc/ao486_TetriumDX_OC_20261211.rbf"
   },
   "_Unstable/_custom/ao486_TetriumDX_OC_20261220.rbf": {
    "hash": "aaf39cdbb92d853a3b5fba2508fa7f68",
    "size": 4435448,
    "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/oc/ao486_TetriumDX_OC_20261220.rbf"
   },
-  "_Unstable/_custom/ao486_TetriumSX_20261121.rbf": {
-   "hash": "04d6115c96c653bde0743509b7a18b43",
-   "size": 4523976,
-   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/stable/ao486_TetriumSX_20261121.rbf"
-  },
-  "_Unstable/_custom/ao486_TetriumSX_20261124.rbf": {
-   "hash": "f58bdc02b5e3b7e445335b59ad6dd068",
-   "size": 4542020,
-   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/stable/ao486_TetriumSX_20261124.rbf"
-  },
   "_Unstable/_custom/ao486_TetriumSX_20261129.rbf": {
    "hash": "4d98e3bb783aa7b3bb0f68ec7438e4ad",
    "size": 4382176,
    "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/stable/ao486_TetriumSX_20261129.rbf"
-  },
-  "_Unstable/_custom/ao486_TetriumSX_OC_20261121.rbf": {
-   "hash": "cc82fa67df4f90f0cea1c83d0725edbc",
-   "size": 4534076,
-   "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/oc/ao486_TetriumSX_OC_20261121.rbf"
   },
   "_Unstable/_custom/ao486_TetriumSX_OC_20261124.rbf": {
    "hash": "316d1349461ae1a74227d4fa63d5390d",
@@ -138,5 +113,5 @@
   "games/AO486/drv": {},
   "games/Z486": {}
  },
- "timestamp": 1798317915
+ "timestamp": 1798321398
 }

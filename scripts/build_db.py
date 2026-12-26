@@ -4,6 +4,10 @@
 Currently tracks:
   - z486 (nand2mario) + P2i Lab overclocked variants
   - ao486 TetriumDX/SX (ZbuntowanyKamulec) — Tetris in a custom ao486 core
+
+Only the latest dated RBF for each core prefix is kept. When a newer
+version appears, the old one disappears from db.json and the MiSTer
+downloader removes it on the next update_all run.
 """
 import hashlib, json, os, re, sys, time, urllib.request
 
@@ -24,6 +28,39 @@ def get(url, headers=None):
 
 def entry(path, url, data):
     return path, {"hash": hashlib.md5(data).hexdigest(), "size": len(data), "url": url}
+
+
+def keep_latest_rbfs(file_dict):
+    """From a dict of path->entry, keep only the newest dated RBF per core prefix.
+
+    e.g. from ao486_TetriumDX_20261211.rbf and ao486_TetriumDX_20261220.rbf,
+    only the 20261220 version survives. Non-RBF files pass through unchanged.
+    """
+    # Group RBFs by prefix (everything before the _YYYYMMDD date)
+    rbf_groups = {}  # prefix -> [(date_str, path, entry)]
+    non_rbfs = {}
+
+    for path, ent in file_dict.items():
+        fname = os.path.basename(path)
+        m = re.match(r'^(.+?)_(\d{8})\.rbf$', fname)
+        if m:
+            prefix, date = m.group(1), m.group(2)
+            rbf_groups.setdefault(prefix, []).append((date, path, ent))
+        else:
+            non_rbfs[path] = ent
+
+    # Keep only the latest date for each prefix
+    result = dict(non_rbfs)
+    for prefix, versions in rbf_groups.items():
+        versions.sort(key=lambda x: x[0], reverse=True)
+        latest_date, latest_path, latest_ent = versions[0]
+        result[latest_path] = latest_ent
+        if len(versions) > 1:
+            kept = os.path.basename(latest_path)
+            dropped = [os.path.basename(p) for _, p, _ in versions[1:]]
+            print(f"  {prefix}: keeping {kept}, dropping {', '.join(dropped)}")
+
+    return result
 
 
 def gh_latest_release(owner_repo):
@@ -75,10 +112,8 @@ for rel_link in links:
 # and Windows drivers from releases/drv/
 # ═══════════════════════════════════════════════════════════════════════════════
 TETRIUM_REPO = "ZbuntowanyKamulec/ao486_TetriumDX_MiSTer"
-TETRIUM_API = f"https://api.github.com/repos/{TETRIUM_REPO}/contents/releases"
-ROM_DIR_TETRIUM = "games/AO486"  # Tetrium uses the ao486 games dir
+ROM_DIR_TETRIUM = "games/AO486"
 
-# Fetch the releases directory tree from GitHub
 for subdir in ("stable", "oc", "drv", ""):
     path = f"releases/{subdir}" if subdir else "releases"
     api_url = f"https://api.github.com/repos/{TETRIUM_REPO}/contents/{path}"
@@ -94,7 +129,6 @@ for subdir in ("stable", "oc", "drv", ""):
         dl_url = item.get("download_url")
         if not dl_url:
             continue
-        # Determine destination based on file type
         if name.endswith(".rbf"):
             dest = f"{CORE_DIR}/{name}"
         elif name in ("boot0.rom", "boot1.rom", "boot1_opensource.rom"):
@@ -108,8 +142,11 @@ for subdir in ("stable", "oc", "drv", ""):
         files[k] = v
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# Generate folder entries and write db.json
+# Keep only the latest dated RBF per core prefix, then write db.json
 # ═══════════════════════════════════════════════════════════════════════════════
+print("Deduplicating RBFs:")
+files = keep_latest_rbfs(files)
+
 folders = {}
 for p in files:
     parts = p.split("/")[:-1]
@@ -137,4 +174,5 @@ except FileNotFoundError:
 with open("db.json", "w") as f:
     json.dump(db, f, indent=1, sort_keys=False)
     f.write("\n")
-print("\n".join(files))
+print("\nFiles in db.json:")
+print("\n".join(f"  {p}" for p in sorted(files)))
