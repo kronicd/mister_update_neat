@@ -29,15 +29,15 @@
    "size": 4434440,
    "url": "https://github.com/nand2mario/z486_MiSTer/releases/download/20261222/z486_20261222.rbf"
   },
-  "_Unstable/_custom/z486dx2p_20261225.rbf": {
-   "hash": "a5a8527bed07413f645cb8b15f26ccc1",
-   "size": 4352220,
-   "url": "https://p2i-lab.com/486/files/z486dx2p_20261225.rbf"
+  "_Unstable/_custom/z486dx2q_20261226.rbf": {
+   "hash": "2306d98431e7efa51d16ffb0522d0862",
+   "size": 4372028,
+   "url": "https://p2i-lab.com/486/files/z486dx2q_20261226.rbf"
   },
-  "_Unstable/_custom/z486fast28_20261225.rbf": {
-   "hash": "18d13c6f13e8053d12a6ae6535f6b237",
-   "size": 4402032,
-   "url": "https://p2i-lab.com/486/files/z486fast28_20261225.rbf"
+  "_Unstable/_custom/z486fast29_20261226.rbf": {
+   "hash": "c6ffc0ffb187157c539ff199a090a333",
+   "size": 4413900,
+   "url": "https://p2i-lab.com/486/files/z486fast29_20261226.rbf"
   },
   "games/AO486/boot0.rom": {
    "hash": "139469f5bb79797fe85d0e8f5d13b836",
@@ -113,5 +113,5 @@
   "games/AO486/drv": {},
   "games/Z486": {}
  },
- "timestamp": 1798321398
+ "timestamp": 1798372044
 }
