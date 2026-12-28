@@ -24,10 +24,10 @@
    "size": 4551464,
    "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/oc/ao486_TetriumSX_OC_20261124.rbf"
   },
-  "_Unstable/_custom/z486_20261222.rbf": {
-   "hash": "1bbd19897f89f8e319750016e814a5bc",
-   "size": 4434440,
-   "url": "https://github.com/nand2mario/z486_MiSTer/releases/download/20261222/z486_20261222.rbf"
+  "_Unstable/_custom/z486_20261228.rbf": {
+   "hash": "951e1f618d3974eed95e45d1cbe624ed",
+   "size": 4367804,
+   "url": "https://github.com/nand2mario/z486_MiSTer/releases/download/20261228/z486_20261228.rbf"
   },
   "_Unstable/_custom/z486dx2q_20261226.rbf": {
    "hash": "2306d98431e7efa51d16ffb0522d0862",
@@ -97,12 +97,12 @@
   "games/Z486/boot0.rom": {
    "hash": "43cd13807709f3957f8003890eb4b1dc",
    "size": 65536,
-   "url": "https://github.com/nand2mario/z486_MiSTer/releases/download/20261222/boot0.rom"
+   "url": "https://github.com/nand2mario/z486_MiSTer/releases/download/20261228/boot0.rom"
   },
   "games/Z486/boot1.rom": {
    "hash": "4167d7806d036df1ec3aaea836f5c5df",
    "size": 32768,
-   "url": "https://github.com/nand2mario/z486_MiSTer/releases/download/20261222/boot1.rom"
+   "url": "https://github.com/nand2mario/z486_MiSTer/releases/download/20261228/boot1.rom"
   }
  },
  "folders": {
@@ -113,5 +113,5 @@
   "games/AO486/drv": {},
   "games/Z486": {}
  },
- "timestamp": 1798372044
+ "timestamp": 1798467295
 }
