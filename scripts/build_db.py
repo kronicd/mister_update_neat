@@ -4,6 +4,7 @@
 Currently tracks:
   - z486 (nand2mario) + P2i Lab overclocked variants
   - ao486 TetriumDX/SX (ZbuntowanyKamulec) — Tetris in a custom ao486 core
+  - Pentium PC (bender65816) — ET6000, Matrox/AWE32 and GUS builds
 
 Only the latest dated RBF for each core prefix is kept. When a newer
 version appears, the old one disappears from db.json and the MiSTer
@@ -140,6 +141,21 @@ for subdir in ("stable", "oc", "drv", ""):
         data = get(dl_url)
         k, v = entry(dest, dl_url, data)
         files[k] = v
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Pentium PC (bender65816): ET6000, Matrox/AWE32 and GUS builds
+# RBFs are committed to releases/ on main (no GitHub Releases are used).
+# No boot ROMs are published; users supply their own boot0.rom/boot1.rom.
+# ═══════════════════════════════════════════════════════════════════════════════
+PENTIUM_REPO = "bender65816/Pentium-PC_MiSTer"
+listing = json.loads(get(f"https://api.github.com/repos/{PENTIUM_REPO}/contents/releases"))
+pentium_rbfs = [i for i in listing if i["name"].endswith(".rbf") and i.get("download_url")]
+if not pentium_rbfs:
+    sys.exit("no Pentium-PC rbf files found in releases/")
+for item in pentium_rbfs:
+    data = get(item["download_url"])
+    k, v = entry(f"{CORE_DIR}/{item['name']}", item["download_url"], data)
+    files[k] = v
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # Keep only the latest dated RBF per core prefix, then write db.json

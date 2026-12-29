@@ -4,6 +4,21 @@
  "v": 1,
  "base_files_url": "",
  "files": {
+  "_Unstable/_custom/Pentium-PC-bender-beta_20261226.rbf": {
+   "hash": "7090ec121cbb27959c35d170050e24c8",
+   "size": 4605304,
+   "url": "https://raw.githubusercontent.com/bender65816/Pentium-PC_MiSTer/main/releases/Pentium-PC-bender-beta_20261226.rbf"
+  },
+  "_Unstable/_custom/Pentium-PC_ET6000-bender-beta_20261228.rbf": {
+   "hash": "1a4ae3b9886b9824ff1294c12c78cab0",
+   "size": 4633072,
+   "url": "https://raw.githubusercontent.com/bender65816/Pentium-PC_MiSTer/main/releases/Pentium-PC_ET6000-bender-beta_20261228.rbf"
+  },
+  "_Unstable/_custom/Pentium-PC_GUS-bender-beta_20261226.rbf": {
+   "hash": "95029b25c0db07c6f8201fd32b9c454a",
+   "size": 4581856,
+   "url": "https://raw.githubusercontent.com/bender65816/Pentium-PC_MiSTer/main/releases/Pentium-PC_GUS-bender-beta_20261226.rbf"
+  },
   "_Unstable/_custom/ao486_TetriumDX_20261220.rbf": {
    "hash": "3a776948fe960c96c7a9da747b4977ef",
    "size": 4397452,
@@ -113,5 +128,5 @@
   "games/AO486/drv": {},
   "games/Z486": {}
  },
- "timestamp": 1798467295
+ "timestamp": 1798529879
 }

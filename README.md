@@ -19,6 +19,12 @@ Downloader database for custom and third-party MiSTer cores not in the main dist
 - **Files:** `ao486_TetriumDX_*.rbf`, `ao486_TetriumSX_*.rbf` (stable + OC), boot ROMs, Windows drivers
 - **Destination:** `_Unstable/_custom/`, `games/AO486/`, `games/AO486/drv/`
 
+### Pentium PC (bender65816)
+- **Source:** [bender65816/Pentium-PC_MiSTer](https://github.com/bender65816/Pentium-PC_MiSTer) `releases/`
+- **Files:** `Pentium-PC_ET6000-bender-beta_*.rbf` (recommended), `Pentium-PC-bender-beta_*.rbf` (Matrox + AWE32), `Pentium-PC_GUS-bender-beta_*.rbf` (Matrox + GUS)
+- **Destination:** `_Unstable/_custom/`
+- **Notes:** Boot ROMs are optional and not tracked. The ET6000 build boots with its built-in SeaBIOS. Put disk images in `games/Pentium-PC/`.
+
 ## Setup
 
 Add to `downloader.ini` on your MiSTer:
@@ -29,6 +35,10 @@ db_url = https://raw.githubusercontent.com/kronicd/mister_update_neat/main/db.js
 ```
 
 Then run `update_all` or the downloader script. Cores appear in `_Unstable/_custom/`.
+
+## Contributing
+
+To add a core, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How it works
 
