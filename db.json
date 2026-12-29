@@ -109,6 +109,12 @@
    "size": 9818,
    "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/drv/sysctl.exe"
   },
+  "games/Pentium-PC/boot1.rom": {
+   "hash": "8f2fd051c565e02336995057f15910b4",
+   "size": 65536,
+   "url": "https://raw.githubusercontent.com/kronicd/mister_update_neat/main/bios/Pentium-PC/boot1.rom",
+   "overwrite": false
+  },
   "games/Pentium-PC/boot2.rom": {
    "hash": "30b76c45ca0712418239d2b15c65881a",
    "size": 1048576,
@@ -135,5 +141,5 @@
   "games/Pentium-PC": {},
   "games/Z486": {}
  },
- "timestamp": 1798531278
+ "timestamp": 1798531523
 }

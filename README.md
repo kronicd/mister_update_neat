@@ -23,7 +23,7 @@ Downloader database for custom and third-party MiSTer cores not in the main dist
 - **Source:** [bender65816/Pentium-PC_MiSTer](https://github.com/bender65816/Pentium-PC_MiSTer) `releases/`
 - **Files:** `Pentium-PC_ET6000-bender-beta_*.rbf` (recommended), `Pentium-PC-bender-beta_*.rbf` (Matrox + AWE32), `Pentium-PC_GUS-bender-beta_*.rbf` (Matrox + GUS)
 - **Destination:** `_Unstable/_custom/`
-- **Notes:** Open-source boot ROMs (`boot0.rom`, `boot1.rom`) are in [`bios/Pentium-PC/`](bios/Pentium-PC/) for manual download. They are not served by the downloader, so they can't overwrite a BIOS you supplied yourself. The Matrox builds need a `boot1.rom`. The ET6000 build boots with its built-in SeaBIOS and needs no boot ROMs. Put disk images in `games/Pentium-PC/`.
+- **Notes:** The ET6000 build needs no boot ROMs, since SeaBIOS is built into the core. The Matrox builds need a `boot1.rom`, so the downloader installs an open-source one from [`bios/Pentium-PC/`](bios/Pentium-PC/) to `games/Pentium-PC/`. An existing `boot1.rom` is never overwritten. Put disk images in `games/Pentium-PC/`.
 
 ## Setup
 

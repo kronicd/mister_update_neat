@@ -159,6 +159,23 @@ for item in pentium_rbfs:
     files[k] = v
 
 # ═══════════════════════════════════════════════════════════════════════════════
+# Pentium PC open-source VGA/VBE option ROM (boot1.rom), hosted in this repo under
+# bios/Pentium-PC/. Only the Matrox builds use it; the ET6000 build ignores it.
+# boot0.rom (system BIOS) is not served because SeaBIOS is already built into the core.
+# "overwrite": false makes the downloader leave an existing file alone, so a ROM
+# the user supplied themselves is never replaced.
+# ═══════════════════════════════════════════════════════════════════════════════
+BIOS_SRC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bios", "Pentium-PC")
+BIOS_URL_BASE = DB_URL.rsplit("/", 1)[0] + "/bios/Pentium-PC/"
+with open(os.path.join(BIOS_SRC_DIR, "boot1.rom"), "rb") as f:
+    data = f.read()
+if len(data) != 65536:
+    sys.exit(f"bios/Pentium-PC/boot1.rom: expected 65536 bytes, got {len(data)}")
+k, v = entry("games/Pentium-PC/boot1.rom", BIOS_URL_BASE + "boot1.rom", data)
+v["overwrite"] = False
+files[k] = v
+
+# ═══════════════════════════════════════════════════════════════════════════════
 # Pentium PC AWE32 wave ROM (boot2.rom): linked from third-party mirrors, not hosted here.
 # Only used by the Pentium-PC (AWE32) build. The file is pinned by SHA-1, so a
 # changed or tampered upstream file is rejected instead of being published.

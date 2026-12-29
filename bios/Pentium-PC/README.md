@@ -2,7 +2,7 @@
 
 Open-source `boot0.rom` and `boot1.rom` for the [Pentium-PC_MiSTer](https://github.com/bender65816/Pentium-PC_MiSTer) core, built from SeaBIOS. No retail BIOS images are in this directory.
 
-Copy the files to `/media/fat/games/Pentium-PC/` on the MiSTer SD card.
+The downloader installs `boot1.rom` to `/media/fat/games/Pentium-PC/` and does not replace a file that is already there. `boot0.rom` is not installed by the downloader, because SeaBIOS is already built into the core. Copy it there by hand if you want it.
 
 | File | Size | SHA-256 | Needed by |
 |------|------|---------|-----------|
