@@ -4,7 +4,8 @@
 Currently tracks:
   - z486 (nand2mario) + P2i Lab overclocked variants
   - ao486 TetriumDX/SX (ZbuntowanyKamulec) — Tetris in a custom ao486 core
-  - Pentium PC (bender65816) — ET6000, Matrox/AWE32 and GUS builds
+  - Pentium PC (bender65816) — ET6000, Matrox/AWE32 and GUS builds, plus a
+    SHA-1-pinned AWE32 wave ROM (boot2.rom) linked from third-party mirrors
 
 Only the latest dated RBF for each core prefix is kept. When a newer
 version appears, the old one disappears from db.json and the MiSTer
@@ -156,6 +157,45 @@ for item in pentium_rbfs:
     data = get(item["download_url"])
     k, v = entry(f"{CORE_DIR}/{item['name']}", item["download_url"], data)
     files[k] = v
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Pentium PC AWE32 wave ROM (boot2.rom): linked from third-party mirrors, not hosted here.
+# Only used by the Pentium-PC (AWE32) build. The file is pinned by SHA-1, so a
+# changed or tampered upstream file is rejected instead of being published.
+# "overwrite": false makes the downloader leave an existing boot2.rom alone, so a
+# ROM the user supplied themselves is never replaced.
+# ═══════════════════════════════════════════════════════════════════════════════
+AWE32_PATH = "games/Pentium-PC/boot2.rom"
+AWE32_SHA1 = "6ac3c1317c1acb83902397d7767763cca4de357a"
+AWE32_SIZE = 1048576
+AWE32_URLS = (
+    "https://raw.githubusercontent.com/Abdess/retrobios/main/bios/IBM/PC/awe32.raw",
+    "https://raw.githubusercontent.com/BaRRaKudaRain/PCem-ROMs/master/awe32.raw",
+)
+for url in AWE32_URLS:
+    try:
+        data = get(url)
+    except Exception as e:
+        print(f"  Warning: could not fetch {url}: {e}", file=sys.stderr)
+        continue
+    if len(data) == AWE32_SIZE and hashlib.sha1(data).hexdigest() == AWE32_SHA1:
+        k, v = entry(AWE32_PATH, url, data)
+        v["overwrite"] = False
+        files[k] = v
+        break
+    print(f"  Warning: {url} does not match the pinned SHA-1, skipping", file=sys.stderr)
+else:
+    # Don't fail the whole daily run (and block every other core) over an optional ROM.
+    # Keep the previous entry if there is one, so the file isn't removed from users' cards.
+    try:
+        prev = json.load(open("db.json"))["files"].get(AWE32_PATH)
+    except (FileNotFoundError, KeyError):
+        prev = None
+    if prev:
+        files[AWE32_PATH] = prev
+        print("  Warning: AWE32 ROM unavailable, keeping previous db.json entry", file=sys.stderr)
+    else:
+        print("  Warning: AWE32 ROM unavailable and not in previous db.json, omitting", file=sys.stderr)
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # Keep only the latest dated RBF per core prefix, then write db.json

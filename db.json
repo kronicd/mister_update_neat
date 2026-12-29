@@ -109,6 +109,12 @@
    "size": 9818,
    "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/drv/sysctl.exe"
   },
+  "games/Pentium-PC/boot2.rom": {
+   "hash": "30b76c45ca0712418239d2b15c65881a",
+   "size": 1048576,
+   "url": "https://raw.githubusercontent.com/Abdess/retrobios/main/bios/IBM/PC/awe32.raw",
+   "overwrite": false
+  },
   "games/Z486/boot0.rom": {
    "hash": "43cd13807709f3957f8003890eb4b1dc",
    "size": 65536,
@@ -126,7 +132,8 @@
   "games": {},
   "games/AO486": {},
   "games/AO486/drv": {},
+  "games/Pentium-PC": {},
   "games/Z486": {}
  },
- "timestamp": 1798529879
+ "timestamp": 1798531278
 }
