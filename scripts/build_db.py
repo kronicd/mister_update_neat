@@ -4,7 +4,7 @@
 Currently tracks:
   - z486 (nand2mario) + P2i Lab overclocked variants
   - ao486 TetriumDX/SX (ZbuntowanyKamulec) — Tetris in a custom ao486 core
-  - Pentium PC (bender65816) — ET6000, Matrox/AWE32 and GUS builds, plus a
+  - Pentium PC (MiSTer-devel) — Pentium-PC_YYYYMMDD.rbf, plus a
     SHA-1-pinned AWE32 wave ROM (boot2.rom) linked from third-party mirrors
 
 Only the latest dated RBF for each core prefix is kept. When a newer
@@ -144,11 +144,11 @@ for subdir in ("stable", "oc", "drv", ""):
         files[k] = v
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# Pentium PC (bender65816): ET6000, Matrox/AWE32 and GUS builds
+# Pentium PC (MiSTer-devel, formerly bender65816/Pentium-PC_MiSTer)
 # RBFs are committed to releases/ on main (no GitHub Releases are used).
 # No boot ROMs are published; users supply their own boot0.rom/boot1.rom.
 # ═══════════════════════════════════════════════════════════════════════════════
-PENTIUM_REPO = "bender65816/Pentium-PC_MiSTer"
+PENTIUM_REPO = "MiSTer-devel/Pentium-PC_MiSTer"
 listing = json.loads(get(f"https://api.github.com/repos/{PENTIUM_REPO}/contents/releases"))
 pentium_rbfs = [i for i in listing if i["name"].endswith(".rbf") and i.get("download_url")]
 if not pentium_rbfs:

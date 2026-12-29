@@ -19,9 +19,9 @@ Downloader database for custom and third-party MiSTer cores not in the main dist
 - **Files:** `ao486_TetriumDX_*.rbf`, `ao486_TetriumSX_*.rbf` (stable + OC), boot ROMs, Windows drivers
 - **Destination:** `_Unstable/_custom/`, `games/AO486/`, `games/AO486/drv/`
 
-### Pentium PC (bender65816)
-- **Source:** [bender65816/Pentium-PC_MiSTer](https://github.com/bender65816/Pentium-PC_MiSTer) `releases/`
-- **Files:** `Pentium-PC_ET6000-bender-beta_*.rbf` (recommended), `Pentium-PC-bender-beta_*.rbf` (Matrox + AWE32), `Pentium-PC_GUS-bender-beta_*.rbf` (Matrox + GUS)
+### Pentium PC (MiSTer-devel)
+- **Source:** [MiSTer-devel/Pentium-PC_MiSTer](https://github.com/MiSTer-devel/Pentium-PC_MiSTer) `releases/`
+- **Files:** `Pentium-PC_*.rbf`
 - **Destination:** `_Unstable/_custom/`
 - **Notes:** The ET6000 build needs no boot ROMs, since SeaBIOS is built into the core. The Matrox builds need a `boot1.rom`, so the downloader installs an open-source one from [`bios/Pentium-PC/`](bios/Pentium-PC/) to `games/Pentium-PC/`. An existing `boot1.rom` is never overwritten. Put disk images in `games/Pentium-PC/`.
 

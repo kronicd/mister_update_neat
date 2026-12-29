@@ -1,6 +1,6 @@
 # Pentium-PC boot ROMs (open-source SeaBIOS)
 
-Open-source `boot0.rom` and `boot1.rom` for the [Pentium-PC_MiSTer](https://github.com/bender65816/Pentium-PC_MiSTer) core, built from SeaBIOS. No retail BIOS images are in this directory.
+Open-source `boot0.rom` and `boot1.rom` for the [Pentium-PC_MiSTer](https://github.com/MiSTer-devel/Pentium-PC_MiSTer) core, built from SeaBIOS. No retail BIOS images are in this directory.
 
 The downloader installs `boot1.rom` to `/media/fat/games/Pentium-PC/` and does not replace a file that is already there. `boot0.rom` is not installed by the downloader, because SeaBIOS is already built into the core. Copy it there by hand if you want it.
 
@@ -17,7 +17,7 @@ These files have not been tested on hardware by the maintainers of this repo.
 
 ## How they were built
 
-`build_seabios.sh` here is the upstream script from `bender65816/Pentium-PC_MiSTer` (commit `b660beeb22b3d6f1ec0f93e4eddd26ad8484bd64`, `fw/build_seabios.sh`) with one added line, `CONFIG_OVERRIDE_PCI_ID=y`. Without it SeaBIOS ignores the Matrox vendor and device IDs and writes `0000:0000` into `boot1.rom`.
+`build_seabios.sh` here is the upstream script from `MiSTer-devel/Pentium-PC_MiSTer` (`fw/build_seabios.sh`, identical at commit `8b80a430f71fb31c414a64fdb534cd031aea4d8d` to the version first built from `bender65816/Pentium-PC_MiSTer` commit `b660beeb22b3d6f1ec0f93e4eddd26ad8484bd64`) with one added line, `CONFIG_OVERRIDE_PCI_ID=y`. Without it SeaBIOS ignores the Matrox vendor and device IDs and writes `0000:0000` into `boot1.rom`.
 
 The script clones SeaBIOS `rel-1.16.3` from `https://git.seabios.org/seabios.git`, applies the patches listed in the script, and builds it. The build ran in a Debian 12 container with `git make gcc binutils python3`:
 
