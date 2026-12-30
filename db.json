@@ -5,8 +5,8 @@
  "base_files_url": "",
  "files": {
   "_Unstable/_custom/Pentium-PC_20261229.rbf": {
-   "hash": "f5ef5644074c0de439a9a99d31987196",
-   "size": 4605988,
+   "hash": "8d5bc1beb26ad471d008b61cfd8269f5",
+   "size": 4623956,
    "url": "https://raw.githubusercontent.com/MiSTer-devel/Pentium-PC_MiSTer/main/releases/Pentium-PC_20261229.rbf"
   },
   "_Unstable/_custom/ao486_TetriumDX_20261220.rbf": {
@@ -131,5 +131,5 @@
   "games/Pentium-PC": {},
   "games/Z486": {}
  },
- "timestamp": 1798578103
+ "timestamp": 1798606412
 }
