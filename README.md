@@ -31,9 +31,6 @@ Downloader database for custom and third-party MiSTer cores not in the main dist
 - **Destination:** `_Unstable/_custom/`
 - **Notes:** Native 15 kHz output for arcade CRTs. It uses the boot ROMs from the Tetrium entry above. The core can hang with a `boot0.rom` older than 2026-11-20.
 
-### z486 eXoDOS / eXoWin3x (flynnsbit)
-Not tracked here. [flynnsbit/z486_MiSTer](https://github.com/flynnsbit/z486_MiSTer) publishes its own downloader database, which installs the cores and its custom `MiSTer_exo` main. Follow the install steps in that repo's README, including the `main=MiSTer_exo` entries for `MiSTer.ini`.
-
 ### Pentium PC (MiSTer-devel)
 - **Source:** [MiSTer-devel/Pentium-PC_MiSTer](https://github.com/MiSTer-devel/Pentium-PC_MiSTer) `releases/`
 - **Files:** `Pentium-PC_*.rbf`, `MiSTer_pentium`
@@ -53,6 +50,13 @@ main=MiSTer_pentium
 ```
 
 Other cores keep using the stock `MiSTer`. If you already have a `[Pentium-PC]` section (for example the display settings from the [core README](https://github.com/MiSTer-devel/Pentium-PC_MiSTer#display-setup-misterini)), add the `main=` line to it instead of making a second section. Reboot the MiSTer after the first install so the ini is re-read.
+
+## Other cores
+
+These cores are not tracked here because their authors publish their own downloader databases.
+
+### z486 eXoDOS / eXoWin3x (flynnsbit)
+[flynnsbit/z486_MiSTer](https://github.com/flynnsbit/z486_MiSTer) is z486 with eXoDOS support. Its database installs the cores and its custom `MiSTer_exo` main. Follow the install steps in that repo's README, including the `main=MiSTer_exo` entries for `MiSTer.ini`.
 
 ## Setup
 
