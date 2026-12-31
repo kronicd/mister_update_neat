@@ -16,7 +16,7 @@ downloader removes it on the next update_all run.
 """
 import hashlib, json, os, re, sys, time, urllib.request
 
-DB_ID = "z486_custom"
+DB_ID = "x86_in_dev"
 DB_URL = os.environ.get("DB_URL", "https://raw.githubusercontent.com/kronicd/mister_update_neat/main/db.json")
 CORE_DIR = "_Unstable/_custom"
 

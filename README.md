@@ -35,21 +35,7 @@ Downloader database for custom and third-party MiSTer cores not in the main dist
 - **Source:** [MiSTer-devel/Pentium-PC_MiSTer](https://github.com/MiSTer-devel/Pentium-PC_MiSTer) `releases/`
 - **Files:** `Pentium-PC_*.rbf`, `MiSTer_pentium`
 - **Destination:** `_Unstable/_custom/`, SD card root (`MiSTer_pentium`)
-- **Notes:** The ET6000 build needs no boot ROMs, since SeaBIOS is built into the core. The Matrox builds need a `boot1.rom`, so the downloader installs an open-source one from [`bios/Pentium-PC/`](bios/Pentium-PC/) to `games/Pentium-PC/`. An existing `boot1.rom` is never overwritten. Put disk images in `games/Pentium-PC/`.
-
-#### Custom MiSTer main for Pentium PC
-Live Ethernet, multi-track CUE/BIN CD audio, `MISTERFS.EXE` shared folders and the OSD drive-label and `Reset settings` unmount support need a newer `Main_MiSTer` than the official release. Disks, ISO CD-ROMs and audio work with the stock one.
-
-The downloader installs the newest build from [bender65816/Main_MiSTer](https://github.com/bender65816/Main_MiSTer/tree/builds/releases) as `/media/fat/MiSTer_pentium`. It sits next to the stock `/media/fat/MiSTer`, which is not changed. The build's SHA-256 is checked against the one that bender65816 publishes.
-
-To use it only for Pentium PC, add this to `/media/fat/MiSTer.ini`:
-
-```ini
-[Pentium-PC]
-main=MiSTer_pentium
-```
-
-Other cores keep using the stock `MiSTer`. If you already have a `[Pentium-PC]` section (for example the display settings from the [core README](https://github.com/MiSTer-devel/Pentium-PC_MiSTer#display-setup-misterini)), add the `main=` line to it instead of making a second section. Reboot the MiSTer after the first install so the ini is re-read.
+- **Notes:** The ET6000 build needs no boot ROMs, since SeaBIOS is built into the core. The Matrox builds need a `boot1.rom`, so the downloader installs an open-source one from [`bios/Pentium-PC/`](bios/Pentium-PC/) to `games/Pentium-PC/`. An existing `boot1.rom` is never overwritten. Put disk images in `games/Pentium-PC/`. Some features need a custom MiSTer main, see [Pentium PC custom main](#pentium-pc-custom-main-optional).
 
 ## Other cores
 
@@ -68,6 +54,20 @@ db_url = https://raw.githubusercontent.com/kronicd/mister_update_neat/main/db.js
 ```
 
 Then run `update_all` or the downloader script. Cores appear in `_Unstable/_custom/`.
+
+### Pentium PC custom main (optional)
+Live Ethernet, multi-track CUE/BIN CD audio, `MISTERFS.EXE` shared folders and the OSD drive-label and `Reset settings` unmount support need a newer `Main_MiSTer` than the official release. Disks, ISO CD-ROMs and audio work with the stock one.
+
+The downloader installs the newest build from [bender65816/Main_MiSTer](https://github.com/bender65816/Main_MiSTer/tree/builds/releases) as `/media/fat/MiSTer_pentium`. It sits next to the stock `/media/fat/MiSTer`, which is not changed. The build's SHA-256 is checked against the one that bender65816 publishes.
+
+To use it only for Pentium PC, add this to `/media/fat/MiSTer.ini`:
+
+```ini
+[Pentium-PC]
+main=MiSTer_pentium
+```
+
+Other cores keep using the stock `MiSTer`. If you already have a `[Pentium-PC]` section (for example the display settings from the [core README](https://github.com/MiSTer-devel/Pentium-PC_MiSTer#display-setup-misterini)), add the `main=` line to it instead of making a second section. Reboot the MiSTer after the first install so the ini is re-read.
 
 ## Contributing
 
