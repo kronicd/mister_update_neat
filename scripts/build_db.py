@@ -3,11 +3,12 @@
 
 Currently tracks:
   - z486 (nand2mario) + P2i Lab overclocked variants
+  - z486 native VGA variant (janisc)
   - ao486 TetriumDX/SX (ZbuntowanyKamulec) — Tetris in a custom ao486 core
   - ao486 TetriumDX 15 kHz variant (rtype-cpu)
-  - z486 eXoDOS/eXoWin3x variants (flynnsbit)
   - Pentium PC (MiSTer-devel) — Pentium-PC_YYYYMMDD.rbf, plus a
-    SHA-1-pinned AWE32 wave ROM (boot2.rom) linked from third-party mirrors
+    SHA-1-pinned AWE32 wave ROM (boot2.rom) linked from third-party mirrors,
+    plus the custom MiSTer main binary (MiSTer_pentium) it needs for some features
 
 Only the latest dated RBF for each core prefix is kept. When a newer
 version appears, the old one disappears from db.json and the MiSTer
@@ -93,6 +94,20 @@ for a in rel["assets"]:
             hashlib.sha256(data).hexdigest() != a["digest"][7:]:
         sys.exit(f"sha256 mismatch for {name}")
     k, v = entry(dest, a["browser_download_url"], data)
+    files[k] = v
+
+# z486 native VGA variant (janisc): z486nv_YYYYMMDD.rbf attached to each GitHub release.
+# It uses the stock z486 boot ROMs above, so only the RBF is tracked.
+rel = gh_latest_release("janisc/z486_MiSTer")
+nv_rbfs = [a for a in rel["assets"] if a["name"].endswith(".rbf")]
+if not nv_rbfs:
+    sys.exit("no z486nv rbf found in the latest janisc/z486_MiSTer release")
+for a in nv_rbfs:
+    data = get(a["browser_download_url"])
+    if a.get("digest", "").startswith("sha256:") and \
+            hashlib.sha256(data).hexdigest() != a["digest"][7:]:
+        sys.exit(f"sha256 mismatch for {a['name']}")
+    k, v = entry(f"{CORE_DIR}/{a['name']}", a["browser_download_url"], data)
     files[k] = v
 
 # P2i Lab: z486dx2k and z486fast cores, linked from the project page
@@ -243,27 +258,31 @@ for item in crt15k_rbfs:
     files[k] = v
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# z486 eXoDOS / eXoWin3x variants (flynnsbit): z486 with eXoDOS support
-# RBFs are attached to GitHub releases. Some releases only hold screenshots, so use
-# the newest release that has an RBF. Only the RBFs are tracked: boot0.rom would
-# collide with the z486 one above, and the custom MiSTer_exo* binaries and
-# exo_oss_tools.zip are not cores.
+# Pentium PC custom MiSTer main (bender65816/Main_MiSTer, branch "builds")
+# The core's live Ethernet, CUE/BIN CD audio, shared folder and OSD drive-label features
+# need this build. It is installed next to the stock binary as /media/fat/MiSTer_pentium,
+# so the stock /media/fat/MiSTer is never touched. Users opt in per core with
+# main=MiSTer_pentium under [Pentium-PC] in MiSTer.ini (see README).
+# The newest MiSTer-bender_YYYYMMDD file is used. It is checked against the SHA-256
+# in the README next to it when one is listed.
 # ═══════════════════════════════════════════════════════════════════════════════
-EXO_REPO = "flynnsbit/z486_MiSTer"
-exo_releases = json.loads(get(f"https://api.github.com/repos/{EXO_REPO}/releases"))
-exo_rel = next((r for r in exo_releases
-                if not r.get("draft") and any(a["name"].endswith(".rbf") for a in r["assets"])), None)
-if not exo_rel:
-    sys.exit("no flynnsbit z486 release with rbf assets found")
-for a in exo_rel["assets"]:
-    if not a["name"].endswith(".rbf"):
-        continue
-    data = get(a["browser_download_url"])
-    if a.get("digest", "").startswith("sha256:") and \
-            hashlib.sha256(data).hexdigest() != a["digest"][7:]:
-        sys.exit(f"sha256 mismatch for {a['name']}")
-    k, v = entry(f"{CORE_DIR}/{a['name']}", a["browser_download_url"], data)
-    files[k] = v
+MAIN_REPO = "bender65816/Main_MiSTer"
+MAIN_REF = "builds"
+listing = json.loads(get(f"https://api.github.com/repos/{MAIN_REPO}/contents/releases?ref={MAIN_REF}"))
+mains = sorted((i for i in listing
+                if re.fullmatch(r"MiSTer-bender_\d{8}", i["name"]) and i.get("download_url")),
+               key=lambda i: i["name"])
+if not mains:
+    sys.exit("no MiSTer-bender_YYYYMMDD binary found in bender65816/Main_MiSTer builds/releases")
+main_item = mains[-1]
+data = get(main_item["download_url"])
+readme = next((i for i in listing if i["name"] == "README.md"), None)
+if readme:
+    m = re.search(re.escape(main_item["name"]) + r"[^\n]*?`([0-9a-f]{64})`", get(readme["download_url"]).decode("utf-8", "replace"))
+    if m and hashlib.sha256(data).hexdigest() != m.group(1):
+        sys.exit(f"sha256 mismatch for {main_item['name']}")
+k, v = entry("MiSTer_pentium", main_item["download_url"], data)
+files[k] = v
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # Keep only the latest dated RBF per core prefix, then write db.json

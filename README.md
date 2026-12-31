@@ -9,6 +9,12 @@ Downloader database for custom and third-party MiSTer cores not in the main dist
 - **Files:** `z486_*.rbf` + `boot0.rom`, `boot1.rom`
 - **Destination:** `_Unstable/_custom/`, `games/Z486/`
 
+### z486 native VGA (janisc)
+- **Source:** [janisc/z486_MiSTer](https://github.com/janisc/z486_MiSTer) latest release
+- **Files:** `z486nv_*.rbf`
+- **Destination:** `_Unstable/_custom/`
+- **Notes:** Uses the boot ROMs and disk images of the z486 entry above (`games/Z486/`).
+
 ### z486 overclocked variants (P2i Lab)
 - **Source:** https://p2i-lab.com/486/
 - **Files:** `z486dx2p_*.rbf`, `z486fast*_*.rbf`
@@ -26,16 +32,27 @@ Downloader database for custom and third-party MiSTer cores not in the main dist
 - **Notes:** Native 15 kHz output for arcade CRTs. It uses the boot ROMs from the Tetrium entry above. The core can hang with a `boot0.rom` older than 2026-11-20.
 
 ### z486 eXoDOS / eXoWin3x (flynnsbit)
-- **Source:** [flynnsbit/z486_MiSTer](https://github.com/flynnsbit/z486_MiSTer) latest release with an RBF
-- **Files:** `eXoDOS_*.rbf`, `eXoWin3x_*.rbf`
-- **Destination:** `_Unstable/_custom/`
-- **Notes:** Only the cores are tracked. The release also ships custom `MiSTer_exo*` main binaries and `exo_oss_tools.zip`, which you install yourself.
+Not tracked here. [flynnsbit/z486_MiSTer](https://github.com/flynnsbit/z486_MiSTer) publishes its own downloader database, which installs the cores and its custom `MiSTer_exo` main. Follow the install steps in that repo's README, including the `main=MiSTer_exo` entries for `MiSTer.ini`.
 
 ### Pentium PC (MiSTer-devel)
 - **Source:** [MiSTer-devel/Pentium-PC_MiSTer](https://github.com/MiSTer-devel/Pentium-PC_MiSTer) `releases/`
-- **Files:** `Pentium-PC_*.rbf`
-- **Destination:** `_Unstable/_custom/`
+- **Files:** `Pentium-PC_*.rbf`, `MiSTer_pentium`
+- **Destination:** `_Unstable/_custom/`, SD card root (`MiSTer_pentium`)
 - **Notes:** The ET6000 build needs no boot ROMs, since SeaBIOS is built into the core. The Matrox builds need a `boot1.rom`, so the downloader installs an open-source one from [`bios/Pentium-PC/`](bios/Pentium-PC/) to `games/Pentium-PC/`. An existing `boot1.rom` is never overwritten. Put disk images in `games/Pentium-PC/`.
+
+#### Custom MiSTer main for Pentium PC
+Live Ethernet, multi-track CUE/BIN CD audio, `MISTERFS.EXE` shared folders and the OSD drive-label and `Reset settings` unmount support need a newer `Main_MiSTer` than the official release. Disks, ISO CD-ROMs and audio work with the stock one.
+
+The downloader installs the newest build from [bender65816/Main_MiSTer](https://github.com/bender65816/Main_MiSTer/tree/builds/releases) as `/media/fat/MiSTer_pentium`. It sits next to the stock `/media/fat/MiSTer`, which is not changed. The build's SHA-256 is checked against the one that bender65816 publishes.
+
+To use it only for Pentium PC, add this to `/media/fat/MiSTer.ini`:
+
+```ini
+[Pentium-PC]
+main=MiSTer_pentium
+```
+
+Other cores keep using the stock `MiSTer`. If you already have a `[Pentium-PC]` section (for example the display settings from the [core README](https://github.com/MiSTer-devel/Pentium-PC_MiSTer#display-setup-misterini)), add the `main=` line to it instead of making a second section. Reboot the MiSTer after the first install so the ini is re-read.
 
 ## Setup
 
