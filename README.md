@@ -19,6 +19,18 @@ Downloader database for custom and third-party MiSTer cores not in the main dist
 - **Files:** `ao486_TetriumDX_*.rbf`, `ao486_TetriumSX_*.rbf` (stable + OC), boot ROMs, Windows drivers
 - **Destination:** `_Unstable/_custom/`, `games/AO486/`, `games/AO486/drv/`
 
+### ao486 TetriumDX 15 kHz (rtype-cpu)
+- **Source:** [rtype-cpu/ao486_TetriumDX-crt15k](https://github.com/rtype-cpu/ao486_TetriumDX-crt15k) `releases/crt15k/`
+- **Files:** `ao486_tdx15k_*.rbf`
+- **Destination:** `_Unstable/_custom/`
+- **Notes:** Native 15 kHz output for arcade CRTs. It uses the boot ROMs from the Tetrium entry above. The core can hang with a `boot0.rom` older than 2026-11-20.
+
+### z486 eXoDOS / eXoWin3x (flynnsbit)
+- **Source:** [flynnsbit/z486_MiSTer](https://github.com/flynnsbit/z486_MiSTer) latest release with an RBF
+- **Files:** `eXoDOS_*.rbf`, `eXoWin3x_*.rbf`
+- **Destination:** `_Unstable/_custom/`
+- **Notes:** Only the cores are tracked. The release also ships custom `MiSTer_exo*` main binaries and `exo_oss_tools.zip`, which you install yourself.
+
 ### Pentium PC (MiSTer-devel)
 - **Source:** [MiSTer-devel/Pentium-PC_MiSTer](https://github.com/MiSTer-devel/Pentium-PC_MiSTer) `releases/`
 - **Files:** `Pentium-PC_*.rbf`
@@ -30,7 +42,7 @@ Downloader database for custom and third-party MiSTer cores not in the main dist
 Add to `downloader.ini` on your MiSTer:
 
 ```ini
-[z486_custom]
+[x86_in_dev]
 db_url = https://raw.githubusercontent.com/kronicd/mister_update_neat/main/db.json
 ```
 

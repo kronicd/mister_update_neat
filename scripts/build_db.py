@@ -4,6 +4,8 @@
 Currently tracks:
   - z486 (nand2mario) + P2i Lab overclocked variants
   - ao486 TetriumDX/SX (ZbuntowanyKamulec) — Tetris in a custom ao486 core
+  - ao486 TetriumDX 15 kHz variant (rtype-cpu)
+  - z486 eXoDOS/eXoWin3x variants (flynnsbit)
   - Pentium PC (MiSTer-devel) — Pentium-PC_YYYYMMDD.rbf, plus a
     SHA-1-pinned AWE32 wave ROM (boot2.rom) linked from third-party mirrors
 
@@ -213,6 +215,55 @@ else:
         print("  Warning: AWE32 ROM unavailable, keeping previous db.json entry", file=sys.stderr)
     else:
         print("  Warning: AWE32 ROM unavailable and not in previous db.json, omitting", file=sys.stderr)
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# ao486 TetriumDX 15 kHz variant (rtype-cpu): native 15 kHz output for arcade CRTs
+# Only the RBF from releases/crt15k/ is tracked. The fork's other files duplicate
+# the upstream Tetrium block above (boot ROMs, stable/oc builds), so they are skipped.
+# The RBF is checked against the SHA256SUMS file published next to it.
+# ═══════════════════════════════════════════════════════════════════════════════
+CRT15K_REPO = "rtype-cpu/ao486_TetriumDX-crt15k"
+listing = json.loads(get(f"https://api.github.com/repos/{CRT15K_REPO}/contents/releases/crt15k"))
+sums = {}
+for item in listing:
+    if item["name"] == "SHA256SUMS":
+        for line in get(item["download_url"]).decode().splitlines():
+            parts = line.split()
+            if len(parts) == 2:
+                sums[parts[1].lstrip("*")] = parts[0]
+crt15k_rbfs = [i for i in listing if i["name"].endswith(".rbf") and i.get("download_url")]
+if not crt15k_rbfs:
+    sys.exit("no TetriumDX crt15k rbf files found in releases/crt15k/")
+for item in crt15k_rbfs:
+    data = get(item["download_url"])
+    want = sums.get(item["name"])
+    if want and hashlib.sha256(data).hexdigest() != want:
+        sys.exit(f"sha256 mismatch for {item['name']}")
+    k, v = entry(f"{CORE_DIR}/{item['name']}", item["download_url"], data)
+    files[k] = v
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# z486 eXoDOS / eXoWin3x variants (flynnsbit): z486 with eXoDOS support
+# RBFs are attached to GitHub releases. Some releases only hold screenshots, so use
+# the newest release that has an RBF. Only the RBFs are tracked: boot0.rom would
+# collide with the z486 one above, and the custom MiSTer_exo* binaries and
+# exo_oss_tools.zip are not cores.
+# ═══════════════════════════════════════════════════════════════════════════════
+EXO_REPO = "flynnsbit/z486_MiSTer"
+exo_releases = json.loads(get(f"https://api.github.com/repos/{EXO_REPO}/releases"))
+exo_rel = next((r for r in exo_releases
+                if not r.get("draft") and any(a["name"].endswith(".rbf") for a in r["assets"])), None)
+if not exo_rel:
+    sys.exit("no flynnsbit z486 release with rbf assets found")
+for a in exo_rel["assets"]:
+    if not a["name"].endswith(".rbf"):
+        continue
+    data = get(a["browser_download_url"])
+    if a.get("digest", "").startswith("sha256:") and \
+            hashlib.sha256(data).hexdigest() != a["digest"][7:]:
+        sys.exit(f"sha256 mismatch for {a['name']}")
+    k, v = entry(f"{CORE_DIR}/{a['name']}", a["browser_download_url"], data)
+    files[k] = v
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # Keep only the latest dated RBF per core prefix, then write db.json

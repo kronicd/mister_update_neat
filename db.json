@@ -4,10 +4,10 @@
  "v": 1,
  "base_files_url": "",
  "files": {
-  "_Unstable/_custom/Pentium-PC_20261229.rbf": {
-   "hash": "8d5bc1beb26ad471d008b61cfd8269f5",
-   "size": 4623956,
-   "url": "https://raw.githubusercontent.com/MiSTer-devel/Pentium-PC_MiSTer/main/releases/Pentium-PC_20261229.rbf"
+  "_Unstable/_custom/Pentium-PC_20261230.rbf": {
+   "hash": "853ad65e878ec611fbd3f2b974a26a7d",
+   "size": 4602312,
+   "url": "https://raw.githubusercontent.com/MiSTer-devel/Pentium-PC_MiSTer/main/releases/Pentium-PC_20261230.rbf"
   },
   "_Unstable/_custom/ao486_TetriumDX_20261220.rbf": {
    "hash": "3a776948fe960c96c7a9da747b4977ef",
@@ -28,6 +28,21 @@
    "hash": "316d1349461ae1a74227d4fa63d5390d",
    "size": 4551464,
    "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/oc/ao486_TetriumSX_OC_20261124.rbf"
+  },
+  "_Unstable/_custom/ao486_tdx15k_20261219.rbf": {
+   "hash": "c0e8f5af7d3599f57189e104f9ca22e4",
+   "size": 4553928,
+   "url": "https://raw.githubusercontent.com/rtype-cpu/ao486_TetriumDX-crt15k/main/releases/crt15k/ao486_tdx15k_20261219.rbf"
+  },
+  "_Unstable/_custom/eXoDOS_20261230.rbf": {
+   "hash": "ec3d019fd240955a5a8f774dc8869292",
+   "size": 4514996,
+   "url": "https://github.com/flynnsbit/z486_MiSTer/releases/download/v20261230/eXoDOS_20261230.rbf"
+  },
+  "_Unstable/_custom/eXoWin3x_20261230.rbf": {
+   "hash": "ec8b321dd10a155d7e39b6230ced5474",
+   "size": 4516928,
+   "url": "https://github.com/flynnsbit/z486_MiSTer/releases/download/v20261230/eXoWin3x_20261230.rbf"
   },
   "_Unstable/_custom/z486_20261228.rbf": {
    "hash": "951e1f618d3974eed95e45d1cbe624ed",
@@ -131,5 +146,5 @@
   "games/Pentium-PC": {},
   "games/Z486": {}
  },
- "timestamp": 1798606412
+ "timestamp": 1798680338
 }
