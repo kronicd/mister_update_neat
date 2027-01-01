@@ -5,14 +5,14 @@
  "base_files_url": "",
  "files": {
   "MiSTer_pentium": {
-   "hash": "7186d255596842f11dcb973a09dd41ec",
-   "size": 1617240,
-   "url": "https://raw.githubusercontent.com/bender65816/Main_MiSTer/builds/releases/MiSTer-bender_20261230"
+   "hash": "a08a59b31e8d108171125fa3b6d1fdba",
+   "size": 1617248,
+   "url": "https://raw.githubusercontent.com/bender65816/Main_MiSTer/builds/releases/MiSTer-bender_20261231"
   },
-  "_Unstable/_custom/Pentium-PC_20261230.rbf": {
-   "hash": "853ad65e878ec611fbd3f2b974a26a7d",
-   "size": 4602312,
-   "url": "https://raw.githubusercontent.com/MiSTer-devel/Pentium-PC_MiSTer/main/releases/Pentium-PC_20261230.rbf"
+  "_Unstable/_custom/Pentium-PC_20261231.rbf": {
+   "hash": "73ac52aeeb3915b29ebed45db60f578e",
+   "size": 4617528,
+   "url": "https://raw.githubusercontent.com/MiSTer-devel/Pentium-PC_MiSTer/main/releases/Pentium-PC_20261231.rbf"
   },
   "_Unstable/_custom/ao486_TetriumDX_20261220.rbf": {
    "hash": "3a776948fe960c96c7a9da747b4977ef",
@@ -54,10 +54,10 @@
    "size": 4413900,
    "url": "https://p2i-lab.com/486/files/z486fast29_20261226.rbf"
   },
-  "_Unstable/_custom/z486nv_20261230.rbf": {
-   "hash": "a62178fc1cada7cde30228f3f9d60668",
-   "size": 4526916,
-   "url": "https://github.com/janisc/z486_MiSTer/releases/download/z486nv_20261230/z486nv_20261230.rbf"
+  "_Unstable/_custom/z486nv_20270101.rbf": {
+   "hash": "81e3b64211a51509f97ae49b62ad5774",
+   "size": 4531996,
+   "url": "https://github.com/janisc/z486_MiSTer/releases/download/z486nv_20270101/z486nv_20270101.rbf"
   },
   "games/AO486/boot0.rom": {
    "hash": "139469f5bb79797fe85d0e8f5d13b836",
@@ -146,5 +146,5 @@
   "games/Pentium-PC": {},
   "games/Z486": {}
  },
- "timestamp": 1798681107
+ "timestamp": 1798810728
 }
