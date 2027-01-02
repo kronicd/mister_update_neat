@@ -5,9 +5,9 @@
  "base_files_url": "",
  "files": {
   "MiSTer_pentium": {
-   "hash": "a08a59b31e8d108171125fa3b6d1fdba",
-   "size": 1617248,
-   "url": "https://raw.githubusercontent.com/bender65816/Main_MiSTer/builds/releases/MiSTer-bender_20261231"
+   "hash": "a7bab50a41b11e7b91d2de438bb6d1f8",
+   "size": 1691008,
+   "url": "https://raw.githubusercontent.com/bender65816/Main_MiSTer/builds/releases/MiSTer-bender_20270101"
   },
   "_Unstable/_custom/Pentium-PC_20261231.rbf": {
    "hash": "73ac52aeeb3915b29ebed45db60f578e",
@@ -34,25 +34,20 @@
    "size": 4551464,
    "url": "https://raw.githubusercontent.com/ZbuntowanyKamulec/ao486_TetriumDX_MiSTer/master/releases/oc/ao486_TetriumSX_OC_20261124.rbf"
   },
-  "_Unstable/_custom/ao486_tdx15k_20261219.rbf": {
-   "hash": "c0e8f5af7d3599f57189e104f9ca22e4",
-   "size": 4553928,
-   "url": "https://raw.githubusercontent.com/rtype-cpu/ao486_TetriumDX-crt15k/main/releases/crt15k/ao486_tdx15k_20261219.rbf"
+  "_Unstable/_custom/ao486_tdx15k_20270101.rbf": {
+   "hash": "d9ba30c0d84ef11a0f3fbc6a26d67849",
+   "size": 4538808,
+   "url": "https://raw.githubusercontent.com/rtype-cpu/ao486_TetriumDX-crt15k/main/releases/crt15k/ao486_tdx15k_20270101.rbf"
   },
   "_Unstable/_custom/z486_20261228.rbf": {
    "hash": "951e1f618d3974eed95e45d1cbe624ed",
    "size": 4367804,
    "url": "https://github.com/nand2mario/z486_MiSTer/releases/download/20261228/z486_20261228.rbf"
   },
-  "_Unstable/_custom/z486dx2q_20261226.rbf": {
-   "hash": "2306d98431e7efa51d16ffb0522d0862",
-   "size": 4372028,
-   "url": "https://p2i-lab.com/486/files/z486dx2q_20261226.rbf"
-  },
-  "_Unstable/_custom/z486fast29_20261226.rbf": {
-   "hash": "c6ffc0ffb187157c539ff199a090a333",
-   "size": 4413900,
-   "url": "https://p2i-lab.com/486/files/z486fast29_20261226.rbf"
+  "_Unstable/_custom/z486dx2_20270101.rbf": {
+   "hash": "15d9db07ca2ff228942fd7d6b80e9ad6",
+   "size": 4397784,
+   "url": "https://p2i-lab.com/486/files/z486dx2_20270101.rbf"
   },
   "_Unstable/_custom/z486nv_20270101.rbf": {
    "hash": "81e3b64211a51509f97ae49b62ad5774",
@@ -146,5 +141,5 @@
   "games/Pentium-PC": {},
   "games/Z486": {}
  },
- "timestamp": 1798810728
+ "timestamp": 1798891976
 }
